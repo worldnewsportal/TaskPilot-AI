@@ -1,0 +1,4 @@
+import { redirect } from "next/navigation";
+import { requireUser } from "@/lib/auth/require-user";
+import { OnboardingForm } from "@/components/onboarding-form";
+export default async function OnboardingPage(){const {supabase,user}=await requireUser();const {data}=await supabase.from("organization_members").select("organization_id").eq("user_id",user.id).limit(1);if(data?.length)redirect("/dashboard");return <main className="auth-shell"><div className="auth-brand"><span className="brand-mark">T</span> taskpilot<span>.ai</span></div><section className="auth-card onboarding-card"><div className="eyebrow">WORKSPACE SETUP</div><h1>Create your organization.</h1><p className="auth-subtitle">Your private workspace for stores and AI employee configurations.</p><OnboardingForm/></section></main>;}
