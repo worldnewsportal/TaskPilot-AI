@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { PasswordResetForm } from "@/components/password-reset-form";
+export default function ForgotPasswordPage(){return <main className="auth-shell"><Link href="/" className="auth-brand"><span className="brand-mark">T</span> taskpilot<span>.ai</span></Link><section className="auth-card"><div className="eyebrow">ACCOUNT RECOVERY</div><h1>Reset your password.</h1><p className="auth-subtitle">We’ll send a secure reset link if an account exists for that email.</p><PasswordResetForm mode="request"/><p className="auth-switch"><Link href="/login">Back to sign in</Link></p></section></main>;}
