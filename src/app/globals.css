@@ -249,3 +249,7 @@ a { color: inherit; text-decoration: none; }
 .text-danger{padding:7px 9px;border:1px solid rgba(240,165,160,.18);border-radius:6px;background:transparent;color:#e9a5a0;font-size:9px;cursor:pointer}
 .inline-select{width:auto;min-height:32px;padding:5px 8px;font-size:9px}
 @media(max-width:760px){.app-shell{grid-template-columns:1fr}.app-sidebar{position:relative;height:auto;padding:15px;border-right:0;border-bottom:1px solid var(--line)}.app-logo{padding-bottom:13px}.workspace-label,.workspace-name,.sidebar-bottom{display:none}.app-nav{flex-direction:row;overflow-x:auto}.app-nav-link{flex:0 0 auto;min-height:35px;font-size:10px}.app-nav-link.disabled{display:none}.dashboard-page{width:calc(100% - 34px);padding:34px 0 55px}.page-header h1{font-size:29px}.metric-grid{grid-template-columns:1fr}.metric-card{min-height:105px}.setup-grid{grid-template-columns:1fr}.manager-form{grid-template-columns:1fr;padding:17px}.manager-form>div:first-child{grid-column:auto}.record-row{gap:8px;padding:11px}.record-main small{max-width:140px}.inline-select{max-width:95px}.auth-card{padding:27px 21px}.auth-card h1{font-size:27px}}
+
+.org-switcher{display:flex;flex-direction:column;gap:8px;padding:0 7px 22px}
+.org-switcher select{width:100%;padding:9px 8px;border:1px solid var(--line);border-radius:6px;background:#101713;color:#dce6dd;font-size:10px}
+@media(max-width:760px){.org-switcher{display:none}}
