@@ -32,3 +32,24 @@ See [Product foundation](docs/PRODUCT_FOUNDATION.md), [Architecture](docs/ARCHIT
 ## Current status
 
 Phase 1 foundation only. The landing page is a visual product concept. Do not enter real customer data or secrets. Production functionality will be implemented and verified in later phases.
+
+
+## Phase 2 — Authentication and backend foundation
+
+The repository now includes an integration foundation for Supabase Auth and PostgreSQL:
+
+- Supabase SSR browser/server clients and session-refresh middleware.
+- Signup, login, logout, email-confirmation callback, and password recovery flows.
+- Organization creation, OWNER/ADMIN/MEMBER membership model, and active organization switching.
+- PostgreSQL migrations for tenant-owned resources, constraints, RLS policies, and audit events.
+- Store and AI employee CRUD API foundations.
+- Database-backed dashboard counts and workspace screens.
+- Zod request validation and a small Vitest validation suite.
+
+### Setup required
+
+Phase 2 cannot be considered live until a Supabase project is configured and migrations are applied. Follow [Phase 2 setup](docs/PHASE_2_SETUP.md). The repository contains no project URL, API key, SMTP credentials, or database password.
+
+### Honest implementation status
+
+The AI employee records are configuration only; there is no AI execution engine. Knowledge ingestion, conversation operations, billing, organization settings UI, member invitation UI, and full edit forms remain future work. Automated validation tests have been added but have not been executed in this environment. Live authentication, email delivery, database migration execution, and cross-tenant RLS integration tests are not yet verified.
