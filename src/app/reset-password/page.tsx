@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { PasswordResetForm } from "@/components/password-reset-form";
+export default function ResetPasswordPage(){return <main className="auth-shell"><Link href="/" className="auth-brand"><span className="brand-mark">T</span> taskpilot<span>.ai</span></Link><section className="auth-card"><div className="eyebrow">ACCOUNT RECOVERY</div><h1>Choose a new password.</h1><p className="auth-subtitle">Use at least 8 characters. Your recovery link must still be valid.</p><PasswordResetForm mode="update"/></section></main>;}
