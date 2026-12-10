@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { AuthForm } from "@/components/auth-form";
+export default function SignupPage(){return <main className="auth-shell"><Link href="/" className="auth-brand"><span className="brand-mark">T</span> taskpilot<span>.ai</span></Link><section className="auth-card"><div className="eyebrow">START BUILDING</div><h1>Create your account.</h1><p className="auth-subtitle">Your workspace starts with one account.</p><AuthForm mode="signup"/><p className="auth-switch">Already have an account? <Link href="/login">Sign in</Link></p></section><p className="auth-foot">Secure workspace access · TaskPilot AI</p></main>;}
