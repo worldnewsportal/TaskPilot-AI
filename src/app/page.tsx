@@ -48,7 +48,7 @@ export default function Home() {
           <a href="#how-it-works">How it works</a>
           <a href="#principles">Why TaskPilot</a>
         </div>
-        <a className="nav-cta" href="mailto:hello@taskpilot.ai">
+        <a className="nav-cta" href="/signup">
           Get in touch <ArrowIcon />
         </a>
       </nav>
@@ -62,7 +62,7 @@ export default function Home() {
             your policies, and knows when a human should take over.
           </p>
           <div className="hero-actions">
-            <a className="button button-primary" href="mailto:hello@taskpilot.ai">
+            <a className="button button-primary" href="/signup">
               Explore early access <ArrowIcon />
             </a>
             <a className="button button-quiet" href="#product">See how it works <span>↓</span></a>
@@ -165,7 +165,7 @@ export default function Home() {
           <div className="eyebrow">THE NEXT ERA OF STORE SUPPORT</div>
           <h2>Let your team do<br />their best work.</h2>
           <p>Build a support experience that is fast, grounded, and always ready for a human.</p>
-          <a className="button button-primary" href="mailto:hello@taskpilot.ai">Talk about early access <ArrowIcon /></a>
+          <a className="button button-primary" href="/signup">Talk about early access <ArrowIcon /></a>
           <div className="closing-orb" />
         </div>
       </section>
