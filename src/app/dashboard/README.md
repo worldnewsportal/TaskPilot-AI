@@ -1,0 +1,1 @@
+Dashboard route group. All dashboard pages must call requireUser() and derive the active organization from the authenticated user's memberships. Do not trust organization IDs supplied by the browser without checking membership.
