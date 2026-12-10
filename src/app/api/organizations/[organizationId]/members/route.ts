@@ -32,3 +32,16 @@ export async function DELETE(request:Request,context:Context){
  if(error)return handleApiError(error);await supabase.from("audit_logs").insert({organization_id:organizationId,actor_user_id:user.id,action:"member.removed",resource_type:"organization_member",resource_id:body.userId});
  return NextResponse.json({success:true});
 }
+
+export async function PATCH(request:Request,context:Context){
+ const {organizationId}=await context.params;const supabase=await createClient();const {data:{user}}=await supabase.auth.getUser();
+ if(!user)return apiError("Authentication required.",401,"UNAUTHENTICATED");
+ const access=await getOrganizationAccess(supabase,user.id,organizationId);
+ if(!access||access.role!=="OWNER")return apiError("Only the organization owner can change member roles.",403,"FORBIDDEN");
+ const body=await request.json().catch(()=>({}));
+ if(typeof body.userId!=="string"||!["ADMIN","MEMBER"].includes(body.role))return apiError("A valid userId and role are required.",422,"VALIDATION_ERROR");
+ if(body.userId===access.organization?.owner_user_id)return apiError("The owner role cannot be changed.",409,"OWNER_PROTECTED");
+ const {data,error}=await supabase.from("organization_members").update({role:body.role}).eq("organization_id",organizationId).eq("user_id",body.userId).select("user_id,role").maybeSingle();
+ if(error)return handleApiError(error);if(!data)return apiError("Member not found.",404,"NOT_FOUND");
+ return Response.json({data});
+}
