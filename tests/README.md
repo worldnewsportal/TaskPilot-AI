@@ -1,0 +1,1 @@
+Run the current schema validation tests with `npm test`. Live Supabase integration tests are not included yet; do not treat this suite as proof of database RLS isolation or authentication behavior.
