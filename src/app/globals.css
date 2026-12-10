@@ -252,4 +252,4 @@ a { color: inherit; text-decoration: none; }
 
 .org-switcher{display:flex;flex-direction:column;gap:8px;padding:0 7px 22px}
 .org-switcher select{width:100%;padding:9px 8px;border:1px solid var(--line);border-radius:6px;background:#101713;color:#dce6dd;font-size:10px}
-@media(max-width:760px){.org-switcher{display:none}}
+@media(max-width:760px){.org-switcher{padding:0 6px 10px}.org-switcher select{max-width:100%}}
