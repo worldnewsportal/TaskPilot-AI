@@ -1,0 +1,5 @@
+import { z } from "zod";
+export const organizationSchema=z.object({name:z.string().trim().min(2).max(100)});
+export const storeSchema=z.object({organizationId:z.string().uuid(),name:z.string().trim().min(2).max(120),websiteUrl:z.union([z.string().url().max(2048),z.literal("")]).optional().transform(v=>v||null),description:z.string().trim().max(2000).optional().nullable(),language:z.string().regex(/^[a-z]{2}(-[A-Z]{2})?$/).default("en"),timezone:z.string().trim().min(1).max(80).default("UTC"),supportEmail:z.union([z.string().email().max(254),z.literal("")]).optional().transform(v=>v||null),supportUrl:z.union([z.string().url().max(2048),z.literal("")]).optional().transform(v=>v||null)});
+export const employeeSchema=z.object({organizationId:z.string().uuid(),storeId:z.string().uuid(),name:z.string().trim().min(2).max(80),instructions:z.string().max(12000).default(""),status:z.enum(["DRAFT","ACTIVE","DISABLED"]).default("DRAFT")});
+export const memberSchema=z.object({userId:z.string().uuid(),role:z.enum(["ADMIN","MEMBER"])});
